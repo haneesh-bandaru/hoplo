@@ -16,7 +16,7 @@ export const SITE = {
     'A free, open-source delivery app for customers, sellers and delivery partners. Built with Expo and React Native. Fork it, give it to your AI agent and make it yours.',
   url: siteUrl.replace(/\/$/, ''),
   /** Your GitHub repository. Set NEXT_PUBLIC_REPO_URL, or replace the fallback. A production build stops while it is still the placeholder. */
-  repoUrl: process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/YOUR-USERNAME/hoplo',
+  repoUrl: process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/haneesh-bandaru/hoplo',
   /** Where the web build of the app is served. `npm run demo` builds it there. */
   demoUrl: '/demo/',
   /** Rendered by video/ (`npm run render` there writes both files into public/video/). */
