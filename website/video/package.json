@@ -1,0 +1,38 @@
+{
+  "name": "hoplo-video",
+  "version": "1.0.0",
+  "description": "The highlight video on the Hoplo website",
+  "repository": {},
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/transitions": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.548",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "render": "remotion render HoploHighlight ../public/video/hoplo-highlight.mp4 --codec=h264 --crf=20 && remotion still HoploHighlight ../public/video/hoplo-highlight-poster.jpg --frame=60 --jpeg-quality=85 && remotion still HoploHighlight ../public/og.png --frame=60 --scale=0.625",
+    "screens": "cp ../public/screens/*.webp public/screens/"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
