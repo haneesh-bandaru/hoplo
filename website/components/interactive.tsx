@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Phone } from './bits';
 import type { Role } from '@/site.config';
 
@@ -20,7 +20,7 @@ export function RoleTabs({ roles }: { roles: Role[] }) {
       if (!tab) return;
       pill.style.width = `${tab.offsetWidth}px`;
       pill.style.transform = `translateX(${tab.offsetLeft}px)`;
-      list.classList.add('tabs-ready');
+      list.classList.toggle('tabs-ready', [...list.querySelectorAll<HTMLElement>('[role="tab"]')].every((item) => item.offsetTop === tab.offsetTop));
     };
     place();
     const ro = new ResizeObserver(place);
@@ -62,8 +62,8 @@ export function RoleTabs({ roles }: { roles: Role[] }) {
         <div id="role-panel" role="tabpanel" aria-labelledby={`tab-${role.id}`} key={role.id} className="fade-in">
           <h3 className="roles-title">{role.tagline}</h3>
           <ul className="checks">
-            {role.points.map((p, i) => (
-              <li key={p} style={{ '--i': i } as CSSProperties}>
+            {role.points.map((p) => (
+              <li key={p}>
                 {p}
               </li>
             ))}
@@ -126,35 +126,6 @@ export function HighlightVideo({ src, poster }: { src: string; poster: string })
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 5v14l11-7z" fill="currentColor" />
           </svg>
-        </button>
-      )}
-    </div>
-  );
-}
-
-/** The real app (its web build) inside a phone. Loads only when asked, to keep the page fast. */
-export function LiveDemo({ url }: { url: string }) {
-  const [on, setOn] = useState(false);
-  const [round, setRound] = useState(0);
-  return (
-    <div className="demo">
-      <Phone className="phone-demo">
-        {on ? (
-          <>
-            <div className="demo-bar" />
-            <iframe key={round} src={url} title="Hoplo live demo" className="demo-frame" />
-          </>
-        ) : (
-          <button className="demo-start" onClick={() => setOn(true)}>
-            <span className="demo-start-dot" />
-            Start the live demo
-            <small>Runs in your browser. Nothing is sent anywhere.</small>
-          </button>
-        )}
-      </Phone>
-      {on && (
-        <button className="link-button" onClick={() => setRound((n) => n + 1)}>
-          Restart demo
         </button>
       )}
     </div>
