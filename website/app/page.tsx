@@ -1,6 +1,6 @@
 import { Arrow, GitHubIcon, Logo, Phone } from '@/components/bits';
 import { CopyButton, HighlightVideo, RoleTabs } from '@/components/interactive';
-import { CONFIG_FILES, CONTACT, DELIVERY, FAQ, HERO, PROMPTS, ROLES, SITE, STACK, WALKTHROUGH } from '@/site.config';
+import { CONTACT, DELIVERY, FAQ, HERO, ROLES, SITE, STACK, WALKTHROUGH } from '@/site.config';
 
 /** Structured data so search engines can show the app and the video as rich results. */
 const jsonLd = {
@@ -43,7 +43,6 @@ export default function Home() {
           <nav className="nav-links" aria-label="Sections">
             <a href="#demo">Walkthrough</a>
             <a href="#features">Features</a>
-            <a href="#agents">Customize</a>
             <a href="#contact">Contact</a>
           </nav>
           <a className="btn btn-dark btn-small" href={SITE.repoUrl}>
@@ -170,50 +169,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* For AI agents */}
-        <section id="agents" className="section section-ink">
-          <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow eyebrow-yellow">Built for AI agents</p>
-              <h2>Make it yours with four config files.</h2>
-              <p className="sub">
-                Most changes are data in four config files. <code>AGENTS.md</code> gives Claude Code, Codex, Cursor and Copilot the project map and the rules, and
-                <code>npm run check</code> tells them when something no longer fits.
-              </p>
-            </div>
-            <div className="agents">
-              <div className="files card-dark">
-                <p className="files-path">src/config/</p>
-                <ul>
-                  {CONFIG_FILES.map((f) => (
-                    <li key={f.file}>
-                      <code>{f.file}</code>
-                      <span>{f.what}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="dev-readme">
-                  <a href={SITE.repoUrl}>Read the setup and customization guide on GitHub <Arrow /></a>
-                </p>
-              </div>
-              <div className="prompts">
-                {PROMPTS.map((p) => (
-                  <div key={p.title} className="prompt card-dark">
-                    <div className="prompt-head">
-                      <h3>{p.title}</h3>
-                      <CopyButton text={p.text} />
-                    </div>
-                    <p>{p.text}</p>
-                  </div>
-                ))}
-                <p className="prompts-more">
-                  More ready-to-paste prompts in <code>CUSTOMIZING.md</code>: change country and currency, remove a feature, connect a backend, use a real AI model.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Get started */}
         <section className="section">
           <div className="wrap start">
@@ -222,6 +177,7 @@ export default function Home() {
               <h2>Run Hoplo on your phone.</h2>
               <p className="sub">Install Node.js and the Expo Go app, then:</p>
               <ul className="stack" aria-label="Built with">{STACK.map((item) => <li key={item}>{item}</li>)}</ul>
+              <p className="dev-readme"><a href={SITE.customizingUrl}>Read the customization guide <Arrow /></a></p>
             </div>
             <pre className="terminal terminal-light">
               <span className="t-dim">$</span> git clone {SITE.repoUrl}{'\n'}

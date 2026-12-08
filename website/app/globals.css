@@ -157,23 +157,9 @@ h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; font-weight: 70
 .dev-readme { margin-top: 22px; font-weight: 700; }
 .dev-readme a { display: inline-flex; gap: 8px; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
 
-/* Agents */
-.agents { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
-.card-dark { background: var(--ink-2); border: 1px solid #383838; border-radius: var(--radius); padding: 32px; }
-.files-path { font-family: var(--mono); color: var(--yellow); font-size: 15px; margin-bottom: 16px; }
-.files ul { list-style: none; display: grid; gap: 4px; }
-.files li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #383838; }
-.files li code { background: none; padding: 0; margin: 0; color: var(--white); font-size: 15px; }
-.files li span { color: #a7abaf; font-size: 15px; }
+/* Terminal and copy controls */
 .terminal { font-family: var(--mono); font-size: 14px; line-height: 1.9; background: #111; border-radius: 18px; padding: 20px 22px; margin-top: 28px; white-space: pre-wrap; overflow-x: auto; color: #e8e8e8; }
-.t-line { display: block; }
 .t-dim { color: #7c8086; }
-.t-green { color: #5fd38d; }
-.prompts { display: grid; gap: 16px; align-content: start; }
-.prompt { padding: 24px 28px; }
-.prompt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.prompt-head h3 { font-size: 18px; color: var(--yellow); }
-.prompt p { font-family: var(--mono); font-size: 14px; color: #d5d7d9; line-height: 1.7; }
 .copy { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: #3a3a3a; color: var(--white); transition: background 150ms; min-width: 72px; }
 .copy:hover { background: #4a4a4a; }
 .copy:active { transform: scale(0.96); }
@@ -182,8 +168,6 @@ h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; font-weight: 70
 .copied:hover { background: var(--green); }
 .copy-done { display: inline-flex; align-items: center; justify-content: center; gap: 6px; animation: fade 200ms var(--ease) both; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.prompts-more { color: #a7abaf; font-size: 16px; padding: 4px 4px 0; }
-.section-ink code { background: rgba(255, 199, 44, 0.14); color: var(--yellow); }
 
 /* Get started */
 .start { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
@@ -232,7 +216,7 @@ h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; font-weight: 70
 /* Tablet and phone */
 @media (max-width: 960px) {
   .nav-links { display: none; }
-  .agents, .start, .faq-wrap { grid-template-columns: minmax(0,1fr); }
+  .start, .faq-wrap { grid-template-columns: minmax(0,1fr); }
   .roles { grid-template-columns: 1fr; padding: 32px 24px; gap: 40px; }
   .contact { grid-template-columns: 1fr; padding: 40px 28px; gap: 36px; }
   .delivery { grid-template-columns: 1fr; }
@@ -261,11 +245,9 @@ h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; font-weight: 70
   .tabs-ready .tab-on { background: var(--yellow); }
   .delivery-card { flex-direction: column; padding: 28px 28px 0; }
   .delivery-card .phone-small { align-self: center; }
-  .files li { grid-template-columns: 1fr; gap: 2px; }
   .tabs { display: flex; width: 100%; }
   .tab { flex: auto; padding: 10px 8px; font-size: 14px; }
   .roles { padding: 24px 18px 32px; border-radius: 32px; }
-  .card-dark { padding: 24px; }
   .contact { padding: 32px 20px; border-radius: 32px; }
   .contact-card { padding: 28px 22px; }
   .btn { height: 50px; padding: 0 22px; }

@@ -9,6 +9,8 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
 
+const repoUrl = process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/haneesh-bandaru/hoplo';
+
 export const SITE = {
   name: 'Hoplo',
   title: 'Hoplo: an open-source parcel delivery app',
@@ -16,7 +18,8 @@ export const SITE = {
     'A free, open-source delivery app for customers, sellers and delivery partners. Built with Expo and React Native. Fork it, give it to your AI agent and make it yours.',
   url: siteUrl.replace(/\/$/, ''),
   /** Your GitHub repository. Set NEXT_PUBLIC_REPO_URL, or replace the fallback. A production build stops while it is still the placeholder. */
-  repoUrl: process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/haneesh-bandaru/hoplo',
+  repoUrl,
+  customizingUrl: `${repoUrl.replace(/\/$/, '')}/blob/HEAD/CUSTOMIZING.md`,
   /** Where the web build of the app is served. `npm run demo` builds it there. */
   demoUrl: '/demo/',
   /** Rendered by video/ (`npm run render` there writes both files into public/video/). */
@@ -106,28 +109,6 @@ export const DELIVERY = [
     when: '1 to 8 days',
     body: 'Anywhere in India. An airway bill number, a scan at every hub, and a simulated map with the stops before yours once it is out for delivery.',
     screen: '/screens/drop-map.webp',
-  },
-];
-
-export const CONFIG_FILES = [
-  { file: 'brand.ts', what: 'App name, assistant name, demo people' },
-  { file: 'market.ts', what: 'Country, currency, postal codes, home city' },
-  { file: 'rates.ts', what: 'Prices, zones, COD fee, tax, driver pay' },
-  { file: 'samples.ts', what: 'The demo orders, drops and bulk sheet' },
-];
-
-export const PROMPTS = [
-  {
-    title: 'Rebrand',
-    text: 'Rebrand this app as "Parcelo". Use #0A7CFF as the accent colour. Follow AGENTS.md and run npm run check.',
-  },
-  {
-    title: 'Move to your city',
-    text: 'Make this app work in Nairobi, Kenya. Add 15 real postal codes and local sample names. Follow AGENTS.md and run npm run check.',
-  },
-  {
-    title: 'Set your prices',
-    text: 'Set same-day bike prices to 50 + 12 per km and drivers keep 85%. Update src/config/rates.ts and the price tests.',
   },
 ];
 
