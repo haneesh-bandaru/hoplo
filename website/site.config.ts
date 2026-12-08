@@ -9,6 +9,8 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
 
+const repoUrl = process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/haneesh-bandaru/hoplo';
+
 export const SITE = {
   name: 'Hoplo',
   title: 'Hoplo: an open-source parcel delivery app',
@@ -16,7 +18,8 @@ export const SITE = {
     'A free, open-source delivery app for customers, sellers and delivery partners. Built with Expo and React Native. Fork it, give it to your AI agent and make it yours.',
   url: siteUrl.replace(/\/$/, ''),
   /** Your GitHub repository. Set NEXT_PUBLIC_REPO_URL, or replace the fallback. A production build stops while it is still the placeholder. */
-  repoUrl: process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/haneesh-bandaru/hoplo',
+  repoUrl,
+  customizingUrl: `${repoUrl.replace(/\/$/, '')}/blob/HEAD/CUSTOMIZING.md`,
   /** Where the web build of the app is served. `npm run demo` builds it there. */
   demoUrl: '/demo/',
   /** Rendered by video/ (`npm run render` there writes both files into public/video/). */
@@ -30,11 +33,12 @@ export const SITE = {
 
 export const HERO = {
   eyebrow: 'Free and open source · MIT',
-  title: 'The delivery app you can make your own.',
-  lead:
-    'Hoplo books, ships and tracks parcels for customers, sellers and delivery partners, all in one app. Fork it, change four config files or ask your AI agent to, and launch it under your brand.',
-  /** The three small cards floating around the phones. */
-  chips: { scan: 'Arrived at Bengaluru hub', cod: '₹649', awb: 'AWB 1490038274309' },
+  title: 'A parcel delivery app you can rebrand.',
+  lead: 'Book, track and deliver parcels as a customer, seller or rider. Fork Hoplo and make it work for your brand, city and rates.',
+  note: 'Simulated shipments. No real bookings or payments.',
+  artworkLabel: 'Sample parcel HP-4820',
+  amount: '₹649',
+  status: 'Out for delivery',
 };
 
 export type Role = { id: string; name: string; tagline: string; screen: string; points: string[] };
@@ -43,20 +47,20 @@ export const ROLES: Role[] = [
   {
     id: 'customer',
     name: 'Customer',
-    tagline: 'Send across town or across the country.',
-    screen: '/screens/home.webp',
+    tagline: 'Track a parcel from pickup to doorstep.',
+    screen: '/screens/tracking.webp',
     points: [
       'Same-day Express within the city, or Standard to any pincode',
       'Prices with freight, cash on delivery fee and GST before you book',
-      'Every hub scan, then a live map with the stops before yours',
+      'Every hub scan, then a simulated map with the stops before yours',
       'Book in plain words with Ask AI',
     ],
   },
   {
     id: 'seller',
     name: 'Seller',
-    tagline: 'Ship your orders in one go.',
-    screen: '/screens/seller.webp',
+    tagline: 'Book shipments in bulk.',
+    screen: '/screens/bulk.webp',
     points: [
       'Dashboard with parcels on the way, cash still to come and returns',
       'Prepaid or cash on delivery for every shipment',
@@ -67,7 +71,7 @@ export const ROLES: Role[] = [
   {
     id: 'partner',
     name: 'Delivery partner',
-    tagline: 'A clear route for the day.',
+    tagline: 'Collect and record cash at the door.',
     screen: '/screens/route.webp',
     points: [
       "Today's drops in order, with cash collected and pay so far",
@@ -78,64 +82,34 @@ export const ROLES: Role[] = [
   },
 ];
 
-export const FEATURES = [
-  { title: 'Airway bill tracking', body: 'Each Standard parcel gets an AWB number and moves through origin, transit and destination hubs.' },
-  { title: 'Pincode check', body: 'Type a pincode to see the area, the zone, the price and the expected delivery date.' },
-  { title: 'Cash on delivery', body: 'COD fee, amount to keep ready, cash collected at the door and deposited at the hub.' },
-  { title: 'Returns and RTO', body: 'Customers request returns. Refused or undeliverable parcels go back to the seller.' },
-  { title: 'Scripted assistant', body: 'Ask AI and Chat work offline with a small parser, ready to swap for a real model.' },
-  { title: 'Works offline', body: 'Everything is saved on the device. No server, no account, nothing to set up.' },
-  { title: 'iOS, Android and web', body: 'One Expo codebase. Run it in Expo Go on your phone or in the browser.' },
-  { title: 'Tested', body: '81 unit tests and a config check that tells you what to fix after an edit.' },
-];
+export const WALKTHROUGH = {
+  title: 'Deliver parcel HP-4820.',
+  intro: 'Follow one parcel from customer tracking to the doorstep, then see the delivery confirmed in the customer view.',
+  demoCta: 'Open the browser demo',
+  hint: 'Use the prefilled demo sign-in. No real shipment or payment is created.',
+  receiptLabel: 'Expected result in the demo',
+  receiptStatus: 'Delivered',
+  receiptAmount: '₹649 recorded as collected',
+  stages: [
+    { role: 'Customer', title: 'Find the delivery code', body: 'Open HP-4820 from Home and note the one-time delivery code on the tracking screen.' },
+    { role: 'Rider', title: 'Confirm the handoff', body: 'Tap “Deliver it in driver mode” and choose the Books (2) drop. Enter the code, confirm ₹649 in cash, and mark it delivered.' },
+    { role: 'Customer', title: 'Check the result', body: 'Return to the customer view. HP-4820 now shows Delivered and the shipment history records the cash.' },
+  ],
+};
 
 export const DELIVERY = [
   {
     name: 'Express',
     when: 'Same day',
-    body: 'Door to door within the city. A rider picks it up and takes it straight there, with a live map and a delivery code.',
+    body: 'Door to door within the city. A rider picks it up and takes it straight there, with a simulated map and a delivery code.',
     screen: '/screens/live-map.webp',
   },
   {
     name: 'Standard',
     when: '1 to 8 days',
-    body: 'Anywhere in India. An airway bill number, a scan at every hub, and a live map with the stops before yours once it is out for delivery.',
+    body: 'Anywhere in India. An airway bill number, a scan at every hub, and a simulated map with the stops before yours once it is out for delivery.',
     screen: '/screens/drop-map.webp',
   },
-];
-
-export const CONFIG_FILES = [
-  { file: 'brand.ts', what: 'App name, assistant name, demo people' },
-  { file: 'market.ts', what: 'Country, currency, postal codes, home city' },
-  { file: 'rates.ts', what: 'Prices, zones, COD fee, tax, driver pay' },
-  { file: 'samples.ts', what: 'The demo orders, drops and bulk sheet' },
-];
-
-export const PROMPTS = [
-  {
-    title: 'Rebrand',
-    text: 'Rebrand this app as "Parcelo". Use #0A7CFF as the accent colour. Follow AGENTS.md and run npm run check.',
-  },
-  {
-    title: 'Move to your city',
-    text: 'Make this app work in Nairobi, Kenya. Add 15 real postal codes and local sample names. Follow AGENTS.md and run npm run check.',
-  },
-  {
-    title: 'Set your prices',
-    text: 'Set same-day bike prices to 50 + 12 per km and drivers keep 85%. Update src/config/rates.ts and the price tests.',
-  },
-];
-
-/** The moving strip of parcel updates under the hero. */
-export const TICKER = [
-  'Picked up in Indiranagar',
-  'Arrived at Bengaluru hub',
-  'Out for delivery · 2 stops before yours',
-  'Delivered with OTP',
-  'Bulk sheet booked · 24 parcels',
-  'Cash on delivery ₹649 collected',
-  'In transit to Mumbai',
-  'Rescheduled for tomorrow',
 ];
 
 export const STACK = ['Expo SDK 58', 'React Native', 'TypeScript', 'Expo Router', 'Reanimated', 'MIT license'];
@@ -144,8 +118,9 @@ export const STACK = ['Expo SDK 58', 'React Native', 'TypeScript', 'Expo Router'
 export const CONTACT = {
   email: 'me@haneesh.dev',
   subject: 'Customising Hoplo for my business',
-  title: 'Want Hoplo built your way?',
-  body: "Don't have time to change it yourself? Tell us what you need and we'll customise Hoplo for your business, from a new look to a version ready for the app stores.",
+  title: 'Need this for your business?',
+  body: "Tell me your city, how many parcels you deliver, and how you handle cash today. We can work out what a branded version would need.",
+  cta: "Talk to Haneesh",
   services: ['Your brand and colours', 'Your city, prices and zones', 'A real backend and sign-in', 'Payments and maps', 'App Store and Play Store release'],
 };
 
